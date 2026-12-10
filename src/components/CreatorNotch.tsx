@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ExternalLink, Sparkles } from 'lucide-react';
 
-const GITHUB_PROFILE_URL = 'https://github.com/aslamxsthets';
+const PORTFOLIO_URL = 'https://aslamxsthets.github.io/Portfolio-SA/';
 const PROFILE_IMAGE_URL =
   'https://www.pfpgeeks.com/static/images/deadpool-pfp/webp/deadpool-pfp-16.webp';
 
@@ -415,7 +415,7 @@ export function CreatorNotch() {
         >
           {/* Main clickable avatar-only notch — on touch first tap opens credit card, second tap or desktop click opens GitHub */}
           <a
-            href={GITHUB_PROFILE_URL}
+            href={PORTFOLIO_URL}
             target="_blank"
             rel="noopener noreferrer"
             onFocus={handleMouseEnter}
@@ -428,7 +428,7 @@ export function CreatorNotch() {
                 setPopupOpen(true);
               }
             }}
-            aria-label="It was created by Aslam Javeed — visit GitHub profile"
+            aria-label="It was created by Aslam Javeed - Check my POrtfolio"
             className="group relative block bg-[#0F243C] hover:bg-[#163456] px-2 sm:px-2.5 pt-1 sm:pt-1.5 pb-1.5 sm:pb-2 rounded-b-2xl border-x border-b border-[#254E75] shadow-md transition-colors cursor-pointer overflow-visible"
           >
             {/* Half-Broken Detached Lower-Left Notch Piece */}
@@ -611,7 +611,7 @@ export function CreatorNotch() {
             </div>
 
             <a
-              href={GITHUB_PROFILE_URL}
+              href={PORTFOLIO_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-3 w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold text-white bg-[#0F243C] hover:bg-[#1D70C4] rounded-lg transition-colors cursor-pointer"
