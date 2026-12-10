@@ -10,14 +10,30 @@
   body,
   #root {
     height: 100%;
+    height: 100dvh;
     width: 100%;
     margin: 0;
     padding: 0;
     overflow: hidden;
-    background-color: #f8fafc;
-    color: #14263d;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    background-color: #e4eff8;
+    color: #0f243c;
     font-family: var(--font-sans);
   }
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 html.neon-cursor-active,
@@ -36,7 +52,7 @@ input[type="range"].sci-slider {
 input[type="range"].sci-slider::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 2px;
-  background: #e2e8f0;
+  background: #cbdceb;
 }
 
 input[type="range"].sci-slider::-webkit-slider-thumb {
@@ -45,9 +61,9 @@ input[type="range"].sci-slider::-webkit-slider-thumb {
   width: 14px;
   height: 14px;
   border-radius: 9999px;
-  background: #2878c8;
+  background: #1d70c4;
   border: 2px solid #ffffff;
-  box-shadow: 0 1px 2px rgba(20, 38, 61, 0.25);
+  box-shadow: 0 1px 2px rgba(15, 36, 60, 0.25);
   margin-top: -5px;
   transition: transform 0.15s ease;
 }
@@ -59,16 +75,16 @@ input[type="range"].sci-slider::-webkit-slider-thumb:hover {
 input[type="range"].sci-slider::-moz-range-track {
   height: 4px;
   border-radius: 2px;
-  background: #e2e8f0;
+  background: #cbdceb;
 }
 
 input[type="range"].sci-slider::-moz-range-thumb {
   width: 14px;
   height: 14px;
   border-radius: 9999px;
-  background: #2878c8;
+  background: #1d70c4;
   border: 2px solid #ffffff;
-  box-shadow: 0 1px 2px rgba(20, 38, 61, 0.25);
+  box-shadow: 0 1px 2px rgba(15, 36, 60, 0.25);
 }
 
 /* Subtle custom scrollbars for learning inspector */
@@ -81,10 +97,235 @@ input[type="range"].sci-slider::-moz-range-thumb {
 }
 
 .sci-scroll::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #b8cde0;
   border-radius: 9999px;
 }
 
 .sci-scroll::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #8aa9c7;
+}
+
+/* ============================================================================
+   Creator Notch — Origami Rocket Crash, Poke Recoil & Rising Smoke Animations
+============================================================================ */
+@keyframes notchCrashShake {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  12% {
+    transform: translate3d(5px, -3px, 0) rotate(4.5deg);
+  }
+  26% {
+    transform: translate3d(-4px, 2px, 0) rotate(-3.5deg);
+  }
+  42% {
+    transform: translate3d(3px, -1px, 0) rotate(2deg);
+  }
+  62% {
+    transform: translate3d(-2px, 1px, 0) rotate(-1deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes crashBurstPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.18) rotate(14deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55) rotate(28deg);
+  }
+}
+
+@keyframes rocketPokeFall {
+  0% {
+    opacity: 1;
+    transform: translate3d(-4px, 4px, 0) scale(1);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(2px, -1px, 0) scale(0.92, 1.08);
+  }
+  52% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) rotate(-12deg) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-12px, 26px, 0) rotate(-68deg) scale(0.72);
+  }
+}
+
+@keyframes smokePuffRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.45);
+  }
+  20% {
+    opacity: 0.72;
+    transform: translate3d(calc(var(--smoke-dx) * 0.25), calc(var(--smoke-dy) * 0.25), 0) scale(0.85);
+  }
+  70% {
+    opacity: 0.42;
+    transform: translate3d(calc(var(--smoke-dx) * 0.8), calc(var(--smoke-dy) * 0.78), 0) scale(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--smoke-dx), var(--smoke-dy), 0) scale(1.85);
+  }
+}
+
+@keyframes notchHalfBreak {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+    transform: translate3d(-4px, 5px, 0) rotate(-14deg);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(-3px, 7px, 0) rotate(-19deg);
+  }
+  42% {
+    opacity: 1;
+    transform: translate3d(-4px, 6px, 0) rotate(-15deg);
+  }
+  76% {
+    opacity: 1;
+    transform: translate3d(-3px, 7px, 0) rotate(-17deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes crackAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  82% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes dustFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.8);
+  }
+  12% {
+    opacity: 0.95;
+    transform: translate3d(calc(var(--dust-dx) * 0.2), 6px, 0) rotate(calc(var(--dust-rot) * 0.2)) scale(1);
+  }
+  65% {
+    opacity: 0.78;
+    transform: translate3d(calc(var(--dust-dx) * 0.8), calc(var(--dust-dy) * 0.58), 0)
+      rotate(calc(var(--dust-rot) * 0.75)) scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dust-dx), var(--dust-dy), 0) rotate(var(--dust-rot)) scale(0.35);
+  }
+}
+
+@keyframes crashPopupSpring {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) scale(0.72);
+  }
+  45% {
+    opacity: 1;
+    transform: translate3d(0, 3px, 0) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes popupFadeIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-notch-crash {
+  animation: notchCrashShake 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-notch-half-break {
+  transform-origin: 48% 45%;
+  animation: notchHalfBreak 3400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-crack-appear {
+  animation: crackAppear 3400ms ease-out forwards;
+}
+
+.animate-crash-burst {
+  animation: crashBurstPop 520ms ease-out forwards;
+}
+
+.animate-rocket-poke {
+  animation: rocketPokeFall 1350ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-crash-popup {
+  animation: crashPopupSpring 420ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.animate-popup-enter {
+  animation: popupFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.smoke-puff {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 38% 38%,
+    rgba(226, 236, 245, 0.92) 0%,
+    rgba(148, 168, 188, 0.65) 55%,
+    rgba(100, 116, 139, 0) 100%
+  );
+  animation-name: smokePuffRise;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+  opacity: 0;
+}
+
+.dust-particle {
+  position: absolute;
+  top: 0;
+  border-radius: 2px;
+  animation-name: dustFall;
+  animation-timing-function: cubic-bezier(0.42, 0, 0.85, 0.65);
+  animation-fill-mode: forwards;
+  opacity: 0;
 }

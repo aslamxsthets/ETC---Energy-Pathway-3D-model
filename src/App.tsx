@@ -19,6 +19,9 @@ import { LearningSidebar } from './components/LearningSidebar';
 import { PresentationOverlay } from './components/PresentationOverlay';
 import { OrganellePopup } from './components/OrganellePopup';
 import { NeonEnergyCursor } from './components/NeonEnergyCursor';
+import { CreatorNotch } from './components/CreatorNotch';
+import { ComparisonModal } from './components/ComparisonModal';
+import { PresenterLaser } from './components/PresenterLaser';
 import type {
   CameraPreset,
   CellIntroPhase,
@@ -44,12 +47,17 @@ export default function App() {
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [speed, setSpeed] = useState<number>(1.0);
   const [showLabels, setShowLabels] = useState<boolean>(true);
-  const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true,
+  );
   const [dockCollapsed, setDockCollapsed] = useState<boolean>(false);
 
   const [guidedMode, setGuidedMode] = useState<boolean>(false);
   const [presentationMode, setPresentationMode] = useState<boolean>(false);
   const [stageIndex, setStageIndex] = useState<number>(0);
+
+  const [comparisonOpen, setComparisonOpen] = useState<boolean>(false);
+  const [laserActive, setLaserActive] = useState<boolean>(false);
 
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>(DEFAULT_CELL_CAMERA);
   const [cameraTransitionKey, setCameraTransitionKey] = useState<number>(0);
@@ -118,6 +126,9 @@ export default function App() {
   // Direct smooth dive from interactive Animal Cell into the cutaway Mitochondrion
   const handleZoomToMitochondrion = useCallback(() => {
     clearScheduledTransitions();
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      setSidebarOpen(false);
+    }
     setMitoZoomPhase('idle');
     setPopupEntityId(null);
     setViewMode('cell');
@@ -203,6 +214,9 @@ export default function App() {
   // Smooth zoom-in transition from Organelle cristae into magnified ETC view
   const handleEnterETCFromOrganelle = useCallback(() => {
     if (viewMode === 'etc') return;
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      setSidebarOpen(false);
+    }
     diveFromCristaeToETC(() => {
       setViewMode('etc');
       setSelectedEntityId('complex_i');
@@ -254,6 +268,9 @@ export default function App() {
   const handleSelectInhibitor = useCallback(
     (id: InhibitorId) => {
       clearScheduledTransitions();
+      if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+        setSidebarOpen(false);
+      }
       setIntroPhase('idle');
       setMitoZoomPhase('idle');
       setPopupEntityId(null);
@@ -272,6 +289,9 @@ export default function App() {
   const handleSelectUncoupler = useCallback(
     (id: UncouplerId) => {
       clearScheduledTransitions();
+      if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+        setSidebarOpen(false);
+      }
       setIntroPhase('idle');
       setMitoZoomPhase('idle');
       setPopupEntityId(null);
@@ -371,8 +391,14 @@ export default function App() {
   // Return to Exploration: plays the Animal Cell -> Mitochondrion zoom-in intro animation,
   // then leaves the scene interactive!
   const handleExitPresentation = useCallback(() => {
+    setLaserActive(false);
+    setComparisonOpen(false);
     playCellToMitoIntro();
   }, [playCellToMitoIntro]);
+
+  const handleToggleLaser = useCallback(() => {
+    setLaserActive((prev) => !prev);
+  }, []);
 
   const handleStageQuickAction = useCallback(
     (mode: ExperimentMode, inhibitorId: InhibitorId | null, uncouplerId: UncouplerId | null) => {
@@ -383,9 +409,62 @@ export default function App() {
       setIsPlaying(true);
       if (mode === 'inhibitor' && inhibitorId) {
         setSelectedEntityId(INHIBITORS[inhibitorId].targetEntityId);
+        focusCamera(INHIBITORS[inhibitorId].cameraFocus);
+      } else if (mode === 'uncoupler' && uncouplerId) {
+        focusCamera(UNCOUPLERS[uncouplerId].cameraFocus);
+      } else {
+        focusCamera(DEFAULT_ETC_CAMERA);
       }
     },
-    [],
+    [focusCamera],
+  );
+
+  // Auto-focus the exact 3D complex & live simulation state when revealing a Slide 8 quiz answer
+  const handleRevealQuizQuestion = useCallback(
+    (questionId: string) => {
+      setViewMode('etc');
+      setIsPlaying(true);
+      if (questionId === 'q1') {
+        setExperimentMode('normal');
+        setActiveInhibitorId(null);
+        setActiveUncouplerId(null);
+        setSelectedEntityId('complex_i');
+        focusCamera(DEFAULT_ETC_CAMERA);
+      } else if (questionId === 'q2') {
+        setExperimentMode('inhibitor');
+        setActiveInhibitorId('rotenone');
+        setActiveUncouplerId(null);
+        setSelectedEntityId('complex_i');
+        focusCamera(INHIBITORS.rotenone.cameraFocus);
+      } else if (questionId === 'q3') {
+        setExperimentMode('inhibitor');
+        setActiveInhibitorId('malonate');
+        setActiveUncouplerId(null);
+        setSelectedEntityId('complex_ii');
+        focusCamera(INHIBITORS.malonate.cameraFocus);
+      } else if (questionId === 'q4') {
+        setExperimentMode('inhibitor');
+        setActiveInhibitorId('antimycin_a');
+        setActiveUncouplerId(null);
+        setSelectedEntityId('complex_iii');
+        focusCamera(INHIBITORS.antimycin_a.cameraFocus);
+      } else if (questionId === 'q5') {
+        setExperimentMode('uncoupler');
+        setActiveInhibitorId(null);
+        setActiveUncouplerId('dnp');
+        setSelectedEntityId(null);
+        focusCamera(UNCOUPLERS.dnp.cameraFocus);
+      }
+    },
+    [focusCamera],
+  );
+
+  const handleLaunchComparisonDemo = useCallback(
+    (mode: ExperimentMode, inhibitorId: InhibitorId | null, uncouplerId: UncouplerId | null) => {
+      setComparisonOpen(false);
+      handleStageQuickAction(mode, inhibitorId, uncouplerId);
+    },
+    [handleStageQuickAction],
   );
 
   // Keyboard shortcuts for seminar presentation & exploration
@@ -394,8 +473,12 @@ export default function App() {
       const target = e.target as HTMLElement | null;
       if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
 
-      if (e.key === 'Escape' && presentationMode) {
+      if (e.key === 'Escape' && comparisonOpen) {
+        setComparisonOpen(false);
+      } else if (e.key === 'Escape' && presentationMode) {
         handleExitPresentation();
+      } else if ((e.key === 'l' || e.key === 'L') && presentationMode) {
+        handleToggleLaser();
       } else if (e.key === 'h' || e.key === 'H') {
         if (!presentationMode) setDockCollapsed((c) => !c);
       } else if (e.key === 'ArrowRight' && (presentationMode || guidedMode)) {
@@ -411,16 +494,38 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [applyStage, guidedMode, handleExitPresentation, presentationMode, stageIndex]);
+  }, [
+    applyStage,
+    comparisonOpen,
+    guidedMode,
+    handleExitPresentation,
+    handleToggleLaser,
+    presentationMode,
+    stageIndex,
+  ]);
 
   const hasActiveExperiment =
     (experimentMode === 'inhibitor' && activeInhibitorId !== null) ||
     (experimentMode === 'uncoupler' && activeUncouplerId !== null);
 
   return (
-    <div className="h-screen w-screen flex flex-col overflow-hidden bg-[#F8FAFC] text-[#14263D]">
-      {/* Custom Neon Energy Cursor */}
+    <div className="h-[100dvh] w-screen flex flex-col overflow-hidden bg-[#E4EFF8] text-[#0F243C]">
+      {/* Custom Neon Energy Cursor (auto-pauses on touch devices & when Presenter Laser is active) */}
       <NeonEnergyCursor />
+
+      {/* Lecture-Hall Presenter Laser Pointer (Presentation Mode) */}
+      <PresenterLaser active={presentationMode && laserActive} />
+
+      {/* Persistent Top-Right Creator Notch + 10s Mini Origami Rocket Crash Sequence */}
+      <CreatorNotch />
+
+      {/* Inhibitor vs. Uncoupler Side-by-Side Comparison Matrix Overlay */}
+      {comparisonOpen && (
+        <ComparisonModal
+          onClose={() => setComparisonOpen(false)}
+          onLaunchDemo={handleLaunchComparisonDemo}
+        />
+      )}
 
       {/* Standard Top Bar (hidden during Full-Screen Presentation Mode) */}
       {!presentationMode && (
@@ -433,10 +538,10 @@ export default function App() {
         />
       )}
 
-      {/* Main Split Workspace: Dominant 3D Viewport + Optional Collapsible Learning Sidebar */}
-      <div className="flex-1 flex flex-col md:flex-row min-h-0 relative overflow-hidden">
+      {/* Main Split Workspace: Dominant 3D Viewport + Optional Collapsible Learning Sidebar / Mobile Sheet */}
+      <div className="flex-1 flex flex-col lg:flex-row min-h-0 relative overflow-hidden">
         {/* 3D Interactive Simulation Viewport */}
-        <main className="relative flex-1 min-h-0 min-w-0 bg-[#F8FAFC]">
+        <main className="relative flex-1 min-h-0 min-w-0 bg-[#DCEBF6]">
           <ETCSceneCanvas
             viewMode={viewMode}
             experimentMode={experimentMode}
@@ -460,12 +565,12 @@ export default function App() {
           {/* Cristae Zoom-In Status Banner (active during Mitochondrion -> ETC Overview magnification) */}
           {mitoZoomPhase === 'diving-to-cristae' && (
             <div
-              className={`pointer-events-none absolute left-1/2 -translate-x-1/2 z-30 bg-white border border-[#20A69A] rounded-lg px-4 py-2 shadow-sm max-w-[92vw] ${
+              className={`pointer-events-none absolute left-1/2 -translate-x-1/2 z-30 bg-[#F7FBFF] border border-[#139C8F] rounded-lg px-3.5 py-2 shadow-sm max-w-[92vw] ${
                 presentationMode ? 'top-16' : 'bottom-24'
               }`}
             >
-              <span className="text-xs font-semibold text-[#14263D] whitespace-nowrap">
-                Magnifying Inner Membrane Cristae · Entering Electron Transport Chain...
+              <span className="text-[11px] sm:text-xs font-semibold text-[#0F243C] block truncate">
+                Magnifying Inner Membrane Cristae · Entering ETC...
               </span>
             </div>
           )}
@@ -474,13 +579,13 @@ export default function App() {
           {!presentationMode && (
             <>
               {/* Top-left Qualitative Live Indicators */}
-              <div className="pointer-events-none absolute top-4 left-4 right-4 z-10 flex items-start justify-between">
+              <div className="pointer-events-none absolute top-2.5 left-2.5 right-2.5 sm:top-4 sm:left-4 sm:right-4 z-10 flex items-start justify-between">
                 <QualitativeIndicators metrics={metrics} viewMode={viewMode} />
               </div>
 
               {/* Brief Organelle Note Pop-Up when clicking any named cell or organelle structure */}
               {popupEntityId && introPhase === 'idle' && mitoZoomPhase === 'idle' && (
-                <div className="pointer-events-none absolute top-4 right-4 z-20">
+                <div className="pointer-events-none absolute bottom-24 left-1/2 -translate-x-1/2 sm:bottom-auto sm:left-auto sm:translate-x-0 sm:top-16 sm:right-4 z-20">
                   <OrganellePopup
                     entity={ENTITY_CATALOG[popupEntityId]}
                     onClose={() => setPopupEntityId(null)}
@@ -492,8 +597,8 @@ export default function App() {
 
               {/* Cinematic Intro Zoom Banner while diving from Animal Cell -> Mitochondrion */}
               {introPhase !== 'idle' && (
-                <div className="pointer-events-auto absolute bottom-20 left-1/2 -translate-x-1/2 z-20 bg-white border border-[#E2E8F0] rounded-lg px-4 py-2.5 shadow-sm flex flex-wrap items-center justify-center gap-3 max-w-[92vw]">
-                  <span className="text-xs font-semibold text-[#14263D] whitespace-nowrap">
+                <div className="pointer-events-auto absolute bottom-16 sm:bottom-20 left-1/2 -translate-x-1/2 z-20 bg-[#F7FBFF] border border-[#C8DCED] rounded-lg px-3.5 sm:px-4 py-2 sm:py-2.5 shadow-sm flex flex-wrap items-center justify-center gap-2 sm:gap-3 max-w-[94vw]">
+                  <span className="text-[11px] sm:text-xs font-semibold text-[#14263D] text-center">
                     {introPhase === 'showing-cell'
                       ? 'Eukaryotic Animal Cell · Locating Mitochondrion'
                       : 'Zooming into Mitochondrion...'}
@@ -502,14 +607,14 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleStayInInteractiveCell}
-                      className="px-2.5 py-1 text-xs font-medium text-[#2878C8] border border-[#2878C8] rounded-md hover:bg-[#EFF6FF] transition-colors whitespace-nowrap cursor-pointer"
+                      className="px-2.5 py-1.5 sm:py-1 text-xs font-medium text-[#2878C8] border border-[#2878C8] rounded-md hover:bg-[#EFF6FF] transition-colors whitespace-nowrap cursor-pointer"
                     >
-                      Explore Animal Cell
+                      Explore Cell
                     </button>
                     <button
                       type="button"
                       onClick={() => handleSelectView('organelle')}
-                      className="px-2.5 py-1 text-xs font-medium text-[#64748B] border border-[#E2E8F0] rounded-md hover:text-[#14263D] transition-colors whitespace-nowrap cursor-pointer"
+                      className="px-2.5 py-1.5 sm:py-1 text-xs font-medium text-[#64748B] border border-[#E2E8F0] rounded-md hover:text-[#14263D] transition-colors whitespace-nowrap cursor-pointer"
                     >
                       Skip
                     </button>
@@ -518,7 +623,7 @@ export default function App() {
               )}
 
               {/* Bottom Centered Guided Bar + Collapsible Control Dock */}
-              <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2.5 w-full px-4">
+              <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 w-full px-2 sm:px-4 pb-safe">
                 {guidedMode && (
                   <PresentationOverlay
                     presentationMode={false}
@@ -536,6 +641,10 @@ export default function App() {
                     onToggleLabels={() => setShowLabels((l) => !l)}
                     isPlaying={isPlaying}
                     onTogglePlay={() => setIsPlaying((p) => !p)}
+                    laserActive={laserActive}
+                    onToggleLaser={handleToggleLaser}
+                    onOpenComparison={() => setComparisonOpen(true)}
+                    onRevealQuizQuestion={handleRevealQuizQuestion}
                   />
                 )}
 
@@ -578,11 +687,15 @@ export default function App() {
               onToggleLabels={() => setShowLabels((l) => !l)}
               isPlaying={isPlaying}
               onTogglePlay={() => setIsPlaying((p) => !p)}
+              laserActive={laserActive}
+              onToggleLaser={handleToggleLaser}
+              onOpenComparison={() => setComparisonOpen(true)}
+              onRevealQuizQuestion={handleRevealQuizQuestion}
             />
           )}
         </main>
 
-        {/* Contextual Learning & Experiment Sidebar */}
+        {/* Contextual Learning & Experiment Sidebar (Slide-up Drawer on mobile/tablet, Docked on lg+) */}
         {!presentationMode && sidebarOpen && (
           <LearningSidebar
             viewMode={viewMode}
@@ -597,6 +710,13 @@ export default function App() {
             onZoomToMitochondrion={handleZoomToMitochondrion}
             onEnterETC={handleEnterETCFromOrganelle}
             onSelectEntity={handleSelectEntity}
+            onOpenComparison={() => {
+              if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+                setSidebarOpen(false);
+              }
+              setComparisonOpen(true);
+            }}
+            onClose={() => setSidebarOpen(false)}
           />
         )}
       </div>

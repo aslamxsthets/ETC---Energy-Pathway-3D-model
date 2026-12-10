@@ -154,6 +154,7 @@ export function SceneLabelOverlay({ store }: { store: SceneLabelStore }) {
         <div
           key={entry.id}
           ref={(el) => store.setDomNode(entry.id, el)}
+          className="origin-center max-sm:scale-[0.86]"
           style={{
             position: 'absolute',
             top: 0,

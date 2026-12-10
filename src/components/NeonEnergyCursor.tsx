@@ -170,7 +170,7 @@ export function NeonEnergyCursor() {
 
       ctx.clearRect(0, 0, width, height);
 
-      if (pointer.visible) {
+      if (pointer.visible && document.body.dataset.laserActive !== 'true') {
         // Keep hover detection synced with 3D canvas hover state
         if (document.body.dataset.hover3d === 'true') {
           pointer.hoveringInteractive = true;

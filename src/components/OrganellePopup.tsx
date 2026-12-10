@@ -22,14 +22,14 @@ export function OrganellePopup({
     <div
       role="dialog"
       aria-label={`${entity.name} brief note`}
-      className="pointer-events-auto w-[310px] max-w-[88vw] bg-white border border-[#CBD5E1] rounded-lg p-4 shadow-md"
+      className="pointer-events-auto w-[310px] max-w-[92vw] bg-[#F7FBFF] border border-[#BBD4E8] rounded-xl sm:rounded-lg p-3.5 sm:p-4 shadow-lg sm:shadow-md"
     >
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-start justify-between gap-2.5 sm:gap-3">
         <div className="min-w-0">
-          <div className="text-[11px] font-medium text-[#2878C8] truncate">
+          <div className="text-[11px] font-medium text-[#1D70C4] truncate">
             {entity.subtitle}
           </div>
-          <h3 className="text-[15px] font-bold text-[#14263D] leading-snug mt-0.5">
+          <h3 className="text-[14px] sm:text-[15px] font-bold text-[#0F243C] leading-snug mt-0.5">
             {entity.name}
           </h3>
         </div>
@@ -37,7 +37,7 @@ export function OrganellePopup({
           type="button"
           onClick={onClose}
           aria-label="Close note"
-          className="p-1 text-[#64748B] hover:text-[#14263D] hover:bg-[#F1F5F9] rounded transition-colors shrink-0 cursor-pointer"
+          className="p-2 -m-1 text-[#64748B] hover:text-[#14263D] hover:bg-[#EAF3FA] rounded-lg transition-colors shrink-0 cursor-pointer"
         >
           <X className="w-4 h-4" aria-hidden="true" />
         </button>

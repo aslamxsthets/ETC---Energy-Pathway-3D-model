@@ -39,17 +39,20 @@ function getToneStyle(tone: QualitativeTone) {
 function IndicatorCell({ item }: { item: QualitativeIndicator }) {
   const { text, bar, Icon } = getToneStyle(item.tone);
   return (
-    <div className="min-w-[132px]">
-      <div className="flex items-center justify-between gap-2 mb-1">
-        <span className="text-[11px] font-medium text-[#64748B] whitespace-nowrap">
+    <div className="min-w-0 sm:min-w-[126px]">
+      <div className="flex items-center justify-between gap-1.5 sm:gap-2 mb-0.5 sm:mb-1">
+        <span className="text-[10px] sm:text-[11px] font-medium text-[#64748B] truncate">
           {item.label}
         </span>
         <Icon className={`w-3 h-3 shrink-0 ${text}`} aria-hidden="true" />
       </div>
-      <div className={`text-[12px] font-semibold leading-tight truncate ${text}`} title={item.status}>
+      <div
+        className={`text-[11px] sm:text-[12px] font-semibold leading-tight truncate ${text}`}
+        title={item.status}
+      >
         {item.status}
       </div>
-      <div className="mt-1.5 h-1.5 w-full bg-[#F1F5F9] rounded-full overflow-hidden">
+      <div className="mt-1 sm:mt-1.5 h-1 sm:h-1.5 w-full bg-[#F1F5F9] rounded-full overflow-hidden">
         <div
           className={`h-full rounded-full transition-all duration-300 ${bar}`}
           style={{ width: `${Math.round(item.level * 100)}%` }}
@@ -72,10 +75,10 @@ export function QualitativeIndicators({
   ];
 
   return (
-    <div className="pointer-events-auto flex flex-col gap-2 max-w-[calc(100vw-2rem)]">
-      <div className="bg-white border border-[#E2E8F0] rounded-lg px-4 py-2.5 shadow-xs">
+    <div className="pointer-events-auto flex flex-col gap-1.5 sm:gap-2 max-w-[calc(100vw-4.75rem)] sm:max-w-[calc(100vw-2rem)]">
+      <div className="bg-[#F7FBFF] border border-[#C8DCED] rounded-lg px-2.5 py-2 sm:px-4 sm:py-2.5 shadow-xs">
         <div
-          className={`grid gap-x-5 gap-y-2.5 ${
+          className={`grid gap-x-3 gap-y-1.5 sm:gap-x-5 sm:gap-y-2.5 ${
             compact ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-2 lg:grid-cols-4'
           }`}
         >
@@ -86,7 +89,7 @@ export function QualitativeIndicators({
       </div>
 
       {viewMode === 'etc' && !compact && (
-        <div className="bg-white border border-[#E2E8F0] rounded-md px-3 py-1.5 inline-flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#475569] self-start">
+        <div className="hidden md:inline-flex bg-[#F7FBFF] border border-[#C8DCED] rounded-md px-3 py-1.5 flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#4A6580] self-start">
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
             <span className="w-2.5 h-2.5 rounded-full bg-[#E59A24] inline-block" aria-hidden="true" />
             Electrons (e⁻)

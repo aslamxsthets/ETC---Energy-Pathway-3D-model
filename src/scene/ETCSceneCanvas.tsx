@@ -106,12 +106,15 @@ export function ETCSceneCanvas({
   const softwareGl = useMemo(() => isSoftwareWebGL(), []);
   const labelStore = useMemo(() => new SceneLabelStore(), []);
 
+  const isCompactViewport =
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false;
+
   return (
     <SceneErrorBoundary>
-      <div className="relative w-full h-full bg-[#F8FAFC]">
+      <div className="relative w-full h-full bg-[#DCEBF6] touch-none select-none">
         {!canvasReady && (
-          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#F8FAFC] text-[#14263D]">
-            <div className="w-8 h-8 border-2 border-[#E2E8F0] border-t-[#2878C8] rounded-full animate-spin mb-3" />
+          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#DCEBF6] text-[#0F243C]">
+            <div className="w-8 h-8 border-2 border-[#BBD4E8] border-t-[#1D70C4] rounded-full animate-spin mb-3" />
             <p className="text-sm font-medium text-[#14263D]">
               Initializing 3D Mitochondrial Simulation
             </p>
@@ -134,7 +137,7 @@ export function ETCSceneCanvas({
 
         <Canvas
           shadows={!softwareGl}
-          dpr={softwareGl ? 1 : [1, 2]}
+          dpr={softwareGl ? 1 : isCompactViewport ? [1, 1.5] : [1, 2]}
           camera={{ position: [0.8, 6.2, 15.8], fov: 40, near: 0.1, far: 120 }}
           gl={{
             antialias: !softwareGl,

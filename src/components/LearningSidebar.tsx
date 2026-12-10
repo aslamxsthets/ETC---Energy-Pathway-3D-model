@@ -1,4 +1,4 @@
-import { ArrowRight, Flame, RotateCcw, ShieldAlert } from 'lucide-react';
+import { ArrowRight, Flame, RotateCcw, ShieldAlert, Table2, X } from 'lucide-react';
 import {
   ENTITY_CATALOG,
   INHIBITOR_CATEGORIES,
@@ -26,6 +26,8 @@ interface LearningSidebarProps {
   onZoomToMitochondrion: () => void;
   onEnterETC: () => void;
   onSelectEntity: (id: EntityId) => void;
+  onOpenComparison: () => void;
+  onClose?: () => void;
 }
 
 export function LearningSidebar({
@@ -41,6 +43,8 @@ export function LearningSidebar({
   onZoomToMitochondrion,
   onEnterETC,
   onSelectEntity,
+  onOpenComparison,
+  onClose,
 }: LearningSidebarProps) {
   const activeInhibitor =
     experimentMode === 'inhibitor' && activeInhibitorId ? INHIBITORS[activeInhibitorId] : null;
@@ -54,17 +58,47 @@ export function LearningSidebar({
   }));
 
   return (
-    <aside
-      aria-label="Experiment controls and biochemistry inspector"
-      className="w-full md:w-[372px] shrink-0 bg-white border-t md:border-t-0 md:border-l border-[#E2E8F0] flex flex-col h-[46vh] md:h-full min-h-0 z-20"
-    >
-      <div className="flex-1 overflow-y-auto sci-scroll divide-y divide-[#E2E8F0]">
+    <>
+      {/* Tap-to-dismiss backdrop on mobile & portrait tablet (< lg) */}
+      {onClose && (
+        <div
+          aria-hidden="true"
+          onClick={onClose}
+          className="lg:hidden fixed inset-0 z-30 bg-[#0F243C]/35"
+        />
+      )}
+
+      <aside
+        aria-label="Experiment controls and biochemistry inspector"
+        className="fixed inset-x-0 bottom-0 z-40 h-[76dvh] max-h-[82dvh] rounded-t-2xl shadow-2xl border-t border-[#BFD6EA] bg-[#F7FBFF] flex flex-col min-h-0 lg:static lg:z-20 lg:w-[356px] xl:w-[372px] lg:h-full lg:max-h-none lg:rounded-none lg:shadow-none lg:border-t-0 lg:border-l lg:border-[#C8DCED] shrink-0"
+      >
+        {/* Mobile & Portrait Tablet Bottom-Sheet Grab Handle + Header */}
+        <div className="lg:hidden shrink-0 border-b border-[#D6E5F2] px-4 pt-2.5 pb-2">
+          <div className="w-10 h-1 rounded-full bg-[#BFD6EA] mx-auto mb-2" aria-hidden="true" />
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold text-[#0F243C]">
+              Experiments & Biochemistry Guide
+            </span>
+            {onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close experiments panel"
+                className="inline-flex items-center justify-center w-9 h-9 -mr-1.5 rounded-lg text-[#4A6580] hover:text-[#0F243C] hover:bg-[#EAF3FA] transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        <div className="flex-1 overflow-y-auto sci-scroll divide-y divide-[#D6E5F2] pb-safe lg:pb-0">
         {/* ============================================================
             SECTION 1: EXPERIMENT MODE & COMPOUND SELECTOR
         ============================================================ */}
         <section className="p-5">
           <div className="flex items-center justify-between gap-2 mb-3">
-            <h2 className="text-[13px] font-semibold text-[#14263D]">Simulation Mode</h2>
+            <h2 className="text-[13px] font-semibold text-[#0F243C]">Simulation Mode</h2>
             {(activeInhibitor || activeUncoupler) && (
               <button
                 type="button"
@@ -78,7 +112,7 @@ export function LearningSidebar({
           </div>
 
           {/* Interactive Mode Segmented Switch */}
-          <div className="grid grid-cols-3 gap-1 p-1 bg-[#F1F5F9] rounded-md mb-4">
+          <div className="grid grid-cols-3 gap-1 p-1 bg-[#E5EFF8] rounded-md mb-4">
             <button
               type="button"
               onClick={() => onChangeExperimentMode('normal')}
@@ -297,6 +331,16 @@ export function LearningSidebar({
               </div>
             </div>
           )}
+
+          {/* Side-by-Side Comparison Matrix Trigger */}
+          <button
+            type="button"
+            onClick={onOpenComparison}
+            className="mt-4 w-full inline-flex items-center justify-center gap-2 py-2 px-3 text-xs font-semibold text-[#0F243C] bg-[#EAF3FA] hover:bg-[#DCEBF7] border border-[#BFD6EA] rounded-md transition-colors cursor-pointer"
+          >
+            <Table2 className="w-3.5 h-3.5 text-[#1D70C4]" aria-hidden="true" />
+            <span>Compare: Inhibitors vs. Uncouplers</span>
+          </button>
         </section>
 
         {/* ============================================================
@@ -455,7 +499,8 @@ export function LearningSidebar({
             </div>
           </div>
         </section>
-      </div>
-    </aside>
+        </div>
+      </aside>
+    </>
   );
 }

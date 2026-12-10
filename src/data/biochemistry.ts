@@ -954,4 +954,89 @@ export const GUIDED_STAGES: GuidedStage[] = [
       { label: 'Thermogenin (UCP1)', experimentMode: 'uncoupler', uncouplerId: 'thermogenin' },
     ],
   },
+  {
+    id: 'stage-quiz-qa',
+    stepNumber: 8,
+    title: 'Test Your Understanding',
+    subtitle: 'Question & Answer Time · Live Audience Poll',
+    talkingPoint:
+      'Enter the number of audience votes for each choice, then touch Reveal Answer to highlight the correct response in green and incorrect choices in red.',
+    keyTakeaway:
+      'Review ETC localization, Complex I–III inhibitors, and the core mechanistic difference between inhibitors and uncouplers.',
+    viewMode: 'etc',
+    experimentMode: 'normal',
+    inhibitorId: null,
+    uncouplerId: null,
+    selectedEntityId: null,
+    camera: DEFAULT_ETC_CAMERA,
+    isQuizStage: true,
+  },
+];
+
+export const SEMINAR_QUIZ_QUESTIONS = [
+  {
+    id: 'q1',
+    number: 1,
+    prompt: 'Where is the ETC located?',
+    options: [
+      { key: 'A' as const, label: 'Outer membrane' },
+      { key: 'B' as const, label: 'Inner membrane' },
+      { key: 'C' as const, label: 'Matrix' },
+      { key: 'D' as const, label: 'Cytosol' },
+    ],
+    correctKey: 'B' as const,
+    answerExplanation: 'B, the inner mitochondrial membrane',
+  },
+  {
+    id: 'q2',
+    number: 2,
+    prompt: 'Which inhibitor acts on Complex I?',
+    options: [
+      { key: 'A' as const, label: 'Oligomycin' },
+      { key: 'B' as const, label: 'Antimycin A' },
+      { key: 'C' as const, label: 'Rotenone' },
+      { key: 'D' as const, label: 'Cyanide' },
+    ],
+    correctKey: 'C' as const,
+    answerExplanation: 'C, rotenone',
+  },
+  {
+    id: 'q3',
+    number: 3,
+    prompt: 'Which compound competitively inhibits succinate dehydrogenase?',
+    options: [
+      { key: 'A' as const, label: 'Carboxin' },
+      { key: 'B' as const, label: 'Malonate' },
+      { key: 'C' as const, label: 'Azide' },
+      { key: 'D' as const, label: 'CCCP' },
+    ],
+    correctKey: 'B' as const,
+    answerExplanation: 'B, malonate',
+  },
+  {
+    id: 'q4',
+    number: 4,
+    prompt: 'Which inhibitor blocks Complex III?',
+    options: [
+      { key: 'A' as const, label: 'Rotenone' },
+      { key: 'B' as const, label: 'Antimycin A' },
+      { key: 'C' as const, label: 'Cyanide' },
+      { key: 'D' as const, label: 'DNP' },
+    ],
+    correctKey: 'B' as const,
+    answerExplanation: 'B, antimycin A',
+  },
+  {
+    id: 'q5',
+    number: 5,
+    prompt: 'How do uncouplers differ from ETC inhibitors?',
+    options: [
+      { key: 'A' as const, label: 'Block Complex IV' },
+      { key: 'B' as const, label: 'Dissipate the gradient' },
+      { key: 'C' as const, label: 'Raise ATP output' },
+      { key: 'D' as const, label: 'Act only in the cytosol' },
+    ],
+    correctKey: 'B' as const,
+    answerExplanation: 'B, they dissipate the proton gradient',
+  },
 ];

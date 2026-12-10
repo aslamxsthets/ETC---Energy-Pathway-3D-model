@@ -158,10 +158,27 @@ export interface GuidedStage {
   uncouplerId: UncouplerId | null;
   selectedEntityId: EntityId | null;
   camera: CameraPreset;
+  isQuizStage?: boolean;
   quickActions?: Array<{
     label: string;
     experimentMode: ExperimentMode;
     inhibitorId?: InhibitorId | null;
     uncouplerId?: UncouplerId | null;
   }>;
+}
+
+export type QuizOptionKey = 'A' | 'B' | 'C' | 'D';
+
+export interface SeminarQuizOption {
+  key: QuizOptionKey;
+  label: string;
+}
+
+export interface SeminarQuizQuestion {
+  id: string;
+  number: number;
+  prompt: string;
+  options: SeminarQuizOption[];
+  correctKey: QuizOptionKey;
+  answerExplanation: string;
 }

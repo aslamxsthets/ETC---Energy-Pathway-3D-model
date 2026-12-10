@@ -1,6 +1,16 @@
-import { ChevronLeft, ChevronRight, Minimize2, Pause, Play, Tag } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Crosshair,
+  Minimize2,
+  Pause,
+  Play,
+  Table2,
+  Tag,
+} from 'lucide-react';
 import { GUIDED_STAGES } from '../data/biochemistry';
 import { QualitativeIndicators } from './QualitativeIndicators';
+import { SeminarQuizPanel } from './SeminarQuizPanel';
 import type {
   ExperimentMode,
   InhibitorId,
@@ -29,6 +39,10 @@ interface PresentationOverlayProps {
   onToggleLabels: () => void;
   isPlaying: boolean;
   onTogglePlay: () => void;
+  laserActive: boolean;
+  onToggleLaser: () => void;
+  onOpenComparison: () => void;
+  onRevealQuizQuestion: (questionId: string) => void;
 }
 
 export function PresentationOverlay({
@@ -47,6 +61,10 @@ export function PresentationOverlay({
   onToggleLabels,
   isPlaying,
   onTogglePlay,
+  laserActive,
+  onToggleLaser,
+  onOpenComparison,
+  onRevealQuizQuestion,
 }: PresentationOverlayProps) {
   const stage = GUIDED_STAGES[stageIndex] ?? GUIDED_STAGES[0];
   const total = GUIDED_STAGES.length;
@@ -54,7 +72,13 @@ export function PresentationOverlay({
   // Interactive Guided Seminar Banner (non-fullscreen)
   if (!presentationMode) {
     return (
-      <div className="pointer-events-auto bg-white border border-[#E2E8F0] rounded-lg px-4 py-3 shadow-sm max-w-[680px] w-[92vw]">
+      <div className="pointer-events-none flex flex-col items-center gap-2.5 w-full">
+        {stage.isQuizStage && (
+          <div className="w-full max-h-[52vh] overflow-y-auto sci-scroll px-1">
+            <SeminarQuizPanel compact onRevealQuestion={onRevealQuizQuestion} />
+          </div>
+        )}
+        <div className="pointer-events-auto bg-[#F7FBFF] border border-[#C8DCED] rounded-lg px-4 py-3 shadow-sm max-w-[680px] w-[92vw]">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-[11px] font-mono text-[#20A69A] font-semibold">
@@ -124,6 +148,7 @@ export function PresentationOverlay({
             </button>
           </div>
         </div>
+        </div>
       </div>
     );
   }
@@ -132,28 +157,53 @@ export function PresentationOverlay({
   return (
     <div className="pointer-events-none absolute inset-0 z-30 flex flex-col justify-between p-5">
       {/* Top Minimal Presenter Header */}
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-4 pr-[76px]">
         <div className="pointer-events-auto flex flex-col gap-2">
-          <div className="bg-white border border-[#E2E8F0] rounded-lg px-4 py-2.5 shadow-xs">
-            <div className="flex items-center gap-2 text-[11px] font-mono text-[#2878C8] font-semibold">
+          <div className="bg-[#F7FBFF] border border-[#C8DCED] rounded-lg px-4 py-2.5 shadow-xs">
+            <div className="flex items-center gap-2 text-[11px] font-mono text-[#1D70C4] font-semibold">
               <span>
                 {String(stage.stepNumber).padStart(2, '0')} / {String(total).padStart(2, '0')}
               </span>
               <span aria-hidden="true">·</span>
-              <span className="font-sans text-[#64748B] font-medium">
+              <span className="font-sans text-[#4A6580] font-medium">
                 MITOCHONDRIAL ETC SEMINAR
               </span>
             </div>
-            <h1 className="text-lg font-bold text-[#14263D] mt-0.5 text-balance">{stage.title}</h1>
+            <h1 className="text-lg font-bold text-[#0F243C] mt-0.5 text-balance">{stage.title}</h1>
           </div>
-          <QualitativeIndicators metrics={metrics} viewMode={viewMode} compact />
+          {!stage.isQuizStage && (
+            <QualitativeIndicators metrics={metrics} viewMode={viewMode} compact />
+          )}
         </div>
 
-        <div className="pointer-events-auto flex items-center gap-2">
+        <div className="pointer-events-auto flex flex-wrap items-center justify-end gap-2">
+          <button
+            type="button"
+            onClick={onToggleLaser}
+            title="Toggle Presenter Laser Pointer (Shortcut: L)"
+            className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border rounded-md transition-colors cursor-pointer ${
+              laserActive
+                ? 'bg-[#E11D48] text-white border-[#BE123C]'
+                : 'bg-[#F7FBFF] border-[#C8DCED] text-[#0F243C] hover:bg-[#EAF3FA]'
+            }`}
+          >
+            <Crosshair className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{laserActive ? 'Laser On' : 'Laser'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenComparison}
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-[#F7FBFF] border border-[#C8DCED] text-[#0F243C] hover:bg-[#EAF3FA] rounded-md cursor-pointer"
+          >
+            <Table2 className="w-3.5 h-3.5 text-[#1D70C4]" aria-hidden="true" />
+            <span>Compare</span>
+          </button>
+
           <button
             type="button"
             onClick={onTogglePlay}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-white border border-[#E2E8F0] text-[#14263D] hover:bg-[#F8FAFC] rounded-md cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-[#F7FBFF] border border-[#C8DCED] text-[#0F243C] hover:bg-[#EAF3FA] rounded-md cursor-pointer"
           >
             {isPlaying ? (
               <>
@@ -171,16 +221,16 @@ export function PresentationOverlay({
           <button
             type="button"
             onClick={onToggleLabels}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-white border border-[#E2E8F0] text-[#14263D] hover:bg-[#F8FAFC] rounded-md cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-[#F7FBFF] border border-[#C8DCED] text-[#0F243C] hover:bg-[#EAF3FA] rounded-md cursor-pointer"
           >
-            <Tag className="w-3.5 h-3.5 text-[#2878C8]" aria-hidden="true" />
+            <Tag className="w-3.5 h-3.5 text-[#1D70C4]" aria-hidden="true" />
             <span>{showLabels ? 'Hide Labels' : 'Show Labels'}</span>
           </button>
 
           <button
             type="button"
             onClick={onExitPresentation}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-[#14263D] text-white hover:bg-[#1E3A5F] rounded-md cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-[#0F243C] text-white hover:bg-[#1D70C4] rounded-md cursor-pointer"
           >
             <Minimize2 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Return to Exploration</span>
@@ -188,8 +238,15 @@ export function PresentationOverlay({
         </div>
       </div>
 
+      {/* Centered Live Voting Q&A Stage on Slide 8 */}
+      {stage.isQuizStage && (
+        <div className="flex-1 min-h-0 flex items-center justify-center my-3 overflow-y-auto sci-scroll">
+          <SeminarQuizPanel onRevealQuestion={onRevealQuizQuestion} />
+        </div>
+      )}
+
       {/* Bottom Minimal Presenter Stage Deck */}
-      <div className="pointer-events-auto mx-auto w-full max-w-4xl bg-white border border-[#E2E8F0] rounded-lg px-5 py-3.5 shadow-sm">
+      <div className="pointer-events-auto mx-auto w-full max-w-4xl bg-[#F7FBFF] border border-[#C8DCED] rounded-lg px-5 py-3.5 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="min-w-0 flex-1">
             <p className="text-[13px] text-[#14263D] font-medium leading-relaxed">
