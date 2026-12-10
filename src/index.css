@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #f8fafc;
+    color: #14263d;
+    font-family: var(--font-sans);
+  }
+}
+
+html.neon-cursor-active,
+html.neon-cursor-active * {
+  cursor: none !important;
+}
+
+/* Precision range slider styling */
+input[type="range"].sci-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].sci-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #e2e8f0;
+}
+
+input[type="range"].sci-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #2878c8;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 2px rgba(20, 38, 61, 0.25);
+  margin-top: -5px;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].sci-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].sci-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #e2e8f0;
+}
+
+input[type="range"].sci-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #2878c8;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 2px rgba(20, 38, 61, 0.25);
+}
+
+/* Subtle custom scrollbars for learning inspector */
+.sci-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sci-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sci-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.sci-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

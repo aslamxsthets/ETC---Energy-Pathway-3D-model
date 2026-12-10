@@ -1,0 +1,6 @@
+{
+  "name": "Mitochondrial ETC — Live 3D Simulation",
+  "description": "Interactive 3D educational simulation of the mitochondrial electron transport chain, respiratory inhibitors, oxidative phosphorylation, and uncouplers for university biochemistry seminars.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
