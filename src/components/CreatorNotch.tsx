@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ExternalLink, Sparkles } from 'lucide-react';
 
 const PORTFOLIO_URL = 'https://aslamxsthets.github.io/Portfolio-SA/';
+const CONTACT_URL = 'https://aslamxsthets.github.io/E-Business-Card/';
 const PROFILE_IMAGE_URL =
   'https://www.pfpgeeks.com/static/images/deadpool-pfp/webp/deadpool-pfp-16.webp';
 
@@ -610,15 +611,29 @@ export function CreatorNotch() {
               </div>
             </div>
 
-            <a
-              href={PORTFOLIO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold text-white bg-[#0F243C] hover:bg-[#1D70C4] rounded-lg transition-colors cursor-pointer"
-            >
-              <span>Visit GitHub Profile</span>
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
+            <div className="mt-3 flex flex-col gap-2">
+              <a
+                href={PORTFOLIO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold text-white bg-[#0F243C] hover:bg-[#1D70C4] rounded-lg transition-colors cursor-pointer"
+              >
+                <span>Visit Portfolio</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+
+              <div className="pt-2 border-t border-[#D6E5F3]">
+                <a
+                  href={CONTACT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold text-[#0F243C] bg-[#EAF3FB] hover:bg-[#D8E9F8] border border-[#BFD6EA] rounded-lg transition-colors cursor-pointer"
+                >
+                  <span>To Contact</span>
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </div>
         )}
       </div>
