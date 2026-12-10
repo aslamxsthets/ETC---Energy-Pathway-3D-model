@@ -428,7 +428,7 @@ export function CreatorNotch() {
                 setPopupOpen(true);
               }
             }}
-            aria-label="It was created by Aslam Javeed - Check my POrtfolio"
+            aria-label="It was created by Aslam Javeed - Check my Portfolio"
             className="group relative block bg-[#0F243C] hover:bg-[#163456] px-2 sm:px-2.5 pt-1 sm:pt-1.5 pb-1.5 sm:pb-2 rounded-b-2xl border-x border-b border-[#254E75] shadow-md transition-colors cursor-pointer overflow-visible"
           >
             {/* Half-Broken Detached Lower-Left Notch Piece */}
@@ -616,9 +616,22 @@ export function CreatorNotch() {
               rel="noopener noreferrer"
               className="mt-3 w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold text-white bg-[#0F243C] hover:bg-[#1D70C4] rounded-lg transition-colors cursor-pointer"
             >
-              <span>Visit GitHub Profile</span>
+              <span>Visit the Portfolio</span>
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
+
+            <div className="mt-3 border-t border-[#D7E4EF] pt-2.5">
+              <p className="text-[11px] font-semibold text-[#4A6580]">To Contact</p>
+              <a
+                href="https://aslamxsthets.github.io/E-Business-Card/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold text-[#0F243C] bg-[#E8F2FA] hover:bg-[#D8EAF8] rounded-lg transition-colors cursor-pointer"
+              >
+                <span>Open Contact Card</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         )}
       </div>
